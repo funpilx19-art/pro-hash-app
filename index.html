@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Hash - Get Best Hashtags</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { margin: 0; padding: 0; background-color: #f8f9fa; font-family: 'Arial', sans-serif; display: flex; justify-content: center; }
+        .app-container { width: 100%; max-width: 400px; background-color: #ffffff; min-height: 100vh; box-shadow: 0 0 20px rgba(0,0,0,0.1); padding-bottom: 80px; }
+        
+        .banner { background-color: #000; padding: 25px; text-align: center; background-image: url('https://img.freepik.com/free-vector/abstract-digital-circuit-lines-background_1017-31362.jpg'); background-size: cover; border-bottom: 5px solid #eee; }
+        .banner h1 { color: #00f2fe; font-size: 80px; margin: 0; text-shadow: 0 0 15px rgba(0, 242, 254, 0.8); font-family: 'Courier New', Courier, monospace; }
+
+        .content { padding: 20px; }
+        
+        #installContainer { display: none; margin-bottom: 20px; text-align: center; }
+        #installBtn { width: 100%; background: linear-gradient(45deg, #00f2fe, #4facfe); border: none; padding: 15px; border-radius: 12px; color: #000; font-weight: bold; font-size: 16px; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 242, 254, 0.4); display: flex; align-items: center; justify-content: center; gap: 10px; }
+
+        .search-container { position: relative; margin-bottom: 20px; }
+        .search-container i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #888; }
+        .search-container input { width: 100%; padding: 15px 15px 15px 45px; border-radius: 10px; border: none; background: #333; color: white; font-size: 16px; box-sizing: border-box; outline: none; }
+
+        .result-box { background: linear-gradient(to right, #001524, #00334e); border: 2px solid #00f2fe; border-radius: 12px; padding: 15px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; box-shadow: 0 0 10px rgba(0, 242, 254, 0.3); }
+        .hashtags { color: white; font-size: 14px; line-height: 1.4; max-width: 70%; min-height: 80px; display: flex; align-items: center; flex-wrap: wrap; transition: opacity 0.2s ease-in-out; }
+
+        .copy-circle { width: 55px; height: 55px; border: 2px solid #00f2fe; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #00f2fe; font-size: 11px; font-weight: bold; cursor: pointer; transition: 0.3s; flex-shrink: 0; text-align: center; }
+        .copy-circle:active { background: #00f2fe; color: black; }
+
+        .hint-text { text-align: center; color: #888; font-size: 12px; margin-bottom: 25px; }
+        .category-grid { display: flex; flex-direction: column; gap: 12px; }
+
+        .category-btn { background: linear-gradient(180deg, #444 0%, #222 100%); border: 2px solid #00f2fe; border-radius: 12px; padding: 18px; display: flex; justify-content: space-between; align-items: center; color: white; font-size: 18px; font-weight: bold; text-transform: uppercase; cursor: pointer; position: relative; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: 0.2s; }
+        .category-btn:hover { transform: scale(1.02); border-color: #ffffff; }
+        .category-btn::after { content: "#"; color: #00f2fe; font-size: 16px; opacity: 0.5; }
+
+        #toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: #00f2fe; color: black; padding: 10px 20px; border-radius: 8px; display: none; font-weight: bold; z-index: 999; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+
+        .sticky-bottom-ad { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 400px; height: 50px; background: #fff; z-index: 1000; text-align: center; border-top: 1px solid #ddd; }
+        .inline-ad { margin: 20px 0; text-align: center; overflow: hidden; }
+        .adaptive-ad { margin: 10px 0; text-align: center; }
+    </style>
+</head>
+<body>
+
+<div id="toast">Copied! 🔥</div>
+
+<div class="app-container">
+    <div class="banner"><h1>#</h1></div>
+    
+    <div class="adaptive-ad">
+        <script src="https://pl28694864.effectivegatecpm.com/85/c0/f2/85c0f26821897500fb18f6a0bd994d90.js"></script>
+    </div>
+
+    <div class="content">
+        <div id="installContainer">
+            <button id="installBtn">
+                <i class="fas fa-cloud-download-alt"></i> INSTALL APP (FREE)
+            </button>
+        </div>
+
+        <div class="search-container">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search categories..." id="searchInput">
+        </div>
+
+        <div class="inline-ad">
+            <script type="text/javascript">
+                atOptions = {
+                    'key' : '0d586e7ba364c610e283f8e0b5041f38',
+                    'format' : 'iframe',
+                    'height' : 250,
+                    'width' : 300,
+                    'params' : {}
+                };
+            </script>
+            <script type="text/javascript" src="//www.highperformanceformat.com/0d586e7ba364c610e283f8e0b5041f38/invoke.js"></script>
+        </div>
+
+        <div class="result-box">
+            <div class="hashtags" id="displayTags">Select a category to start!</div>
+            <div id="copyBtn" class="copy-circle">COPY</div>
+        </div>
+        <div class="hint-text">Tap a category to load next 5 tags</div>
+
+        <div class="category-grid" id="categoryGrid">
+            <div class="category-btn" data-cat="FOR YOU PAGE"><span>🚀 FOR YOU PAGE</span></div>
+            <div class="category-btn" data-cat="VIRAL"><span>🔥 VIRAL</span></div>
+            <div class="category-btn" data-cat="TRENDING"><span>📈 TRENDING</span></div>
+            <div class="category-btn" data-cat="FUNNY"><span>😂 FUNNY</span></div>
+            <div class="category-btn" data-cat="ATTITUDE"><span>😎 ATTITUDE</span></div>
+            <div class="category-btn" data-cat="GAMING"><span>🎮 GAMING</span></div>
+            <div class="category-btn" data-cat="SPORT"><span>⚽ SPORT</span></div>
+            <div class="category-btn" data-cat="MOTIVATION"><span>💡 MOTIVATION</span></div>
+            <div class="category-btn" data-cat="FOODIE"><span>🍔 FOODIE</span></div>
+            <div class="category-btn" data-cat="TRAVEL"><span>✈️ TRAVEL</span></div>
+            <div class="category-btn" data-cat="PHOTO"><span>📸 PHOTO</span></div>
+            <div class="category-btn" data-cat="FASHION"><span>👗 FASHION</span></div>
+            <div class="category-btn" data-cat="MUSIC"><span>🎵 MUSIC</span></div>
+            <div class="category-btn" data-cat="FITNESS"><span>💪 FITNESS</span></div>
+            <div class="category-btn" data-cat="TECH"><span>💻 TECH</span></div>
+        </div>
+    </div>
+</div>
+
+<div class="sticky-bottom-ad">
+    <script type="text/javascript">
+        atOptions = {
+            'key' : '7f7d34dfc2892df6e3cb44b726fbb537',
+            'format' : 'iframe',
+            'height' : 50,
+            'width' : 320,
+            'params' : {}
+        };
+    </script>
+    <script type="text/javascript" src="//www.highperformanceformat.com/7f7d34dfc2892df6e3cb44b726fbb537/invoke.js"></script>
+</div>
+
+<script>
+    // --- Hashtag Logic & Others ---
+    // (আপনার সব স্ক্রিপ্ট লজিক এখানে হুবহু আছে)
+    const tagData = {
+        'FOR YOU PAGE': '#foryou #foryoupage #fyp #trending #viral #explore #tiktok #featureme #fypシ #foryoupage #foryourpage #viralvideo #tiktokindia #tiktokviral #trend #viralvideo #fypchallenge #fypvideo #tiktokfun #trendingnow #feature #foryou2026 #foryoupage2026 #tiktoktrend #viraltrend #foryoupagefeature #fypviral #tiktokchallenge #fyp2026 #foryoupage2026 #trendingvideo #viralclips #fypvideo2026 #fyptrending #featurethis #foryoutiktok #trendalert #tiktokforyou #fypシ #viralpost #foryoupagefyp #foryoupageviral #viralvideo2026 #foryoupagefypchallenge #foryouchallenge #foryou2026 #fypchallenge2026 #fypシ2026 #tiktokviral2026 #trendingnow2026 #featureme2026 #foryoupageviral2026 #fypviral2026 #trendingvideo2026 #viralclips2026 #viralchallenge #foryouchallenge #foryoupagechallenge #viralpost2026 #fypシviral #fypシforyou #trendingforyou #viralcontent #featuremechallenge #fypシtrending #fypシviral2026 #foryoupage2026challenge #fypシfeature #viralvideochallenge #trendingfyp #viralvideo2026challenge #foryoupagechallenge2026 #fypシchallenge #tiktokfeature #viralchallenge2026 #trendingchallenge #fypシtrend #foryoupageシ #fypシfeature2026 #fypシtrending2026 #viralシ #trendingシ #foryouシ #viralvideoシ #fypchallengeシ #foryoupageシ2026 #fypシchallenge2026 #viraltrendシ #featureシ #trendingvideoシ #foryouシ2026 #fypシviralシ #viralシ2026 #foryoupageシchallenge #viralシchallenge #foryouシchallenge #trendingシ2026 #fypシtrendシ',
+        'VIRAL': '#viral #explore #trending #fyp #viralvideo #tiktokviral #trendingnow #featureme #viralclips #viralpost #viralchallenge #viralcontent #viraltrend #viral2026 #trendalert #foryou #foryoupage #tiktok #feature #fypviral #viralシ #viralchallenge2026 #viralvideo2026 #viralclips2026 #viraltrend2026 #viralpost2026 #viralcontent2026 #tiktokviral2026 #trendシ #viralシ2026 #viralシchallenge #viralvideochallenge #fypviralシ #viralシpost #viralシcontent #viralシtrend #viralシclips #viralシvideo #viralシforyou #viralシfeature #viralシchallenge2026 #viralシpost2026 #viralシvideo2026 #viralシtrend2026 #viralシclips2026 #viralシcontent2026 #viralシchallengeシ #viralシfyp #viralシtiktok #viralシtrendシ #viralシforyoupage #viralシforyouシ #viralシviralシ #viralシviral2026 #viralシviralclips #viralシviralpost #viralシviralvideo #viralシtrendシ2026 #viralシchallengeシ2026 #viralシforyouchallenge #viralシtiktokchallenge #viralシtiktokforyou #viralシfypchallenge #viralシforyoupagechallenge #viralシviralchallenge #viralシviralcontent2026 #viralシviralclips2026 #viralシviralpost2026 #viralシviralvideo2026 #viralシviraltrend #viralシviraltrend2026 #viralシtrending #viralシtrendingvideo #viralシtrendalert #viralシfeatureme #viralシfeature #viralシforyouシ2026 #viralシfypシ #viralシforyouシchallenge #viralシforyouシviral #viralシforyouシpost #viralシforyouシcontent #viralシforyouシclips #viralシforyouシvideo #viralシforyouシtrend #viralシforyouシchallenge2026 #viralシforyouシviral2026 #viralシforyouシpost2026 #viralシforyouシcontent2026 #viralシforyouシclips2026 #viralシforyouシvideo2026 #viralシforyouシtrend2026',
+        'TRENDING': '#trending #trend #trendingnow #viral #fyp #foryoupage #tiktoktrend #trendingvideo #trendalert #viralvideo #featureme #tiktokviral #popular #hot #new #top #tiktokindia #viralreels #trend2026 #trending2026 #trendingclips #trendingfyp #trendシ #trendingシ #trendingvideo2026 #trendingchallenge #trendingpost #trendingcontent #trendingclips2026 #trendingforyou #trendingforyoupage #trendingviral #trendalert2026 #trendシ2026 #trendシchallenge #trendingシforyou #trendingシforyoupage #trendingシviral #trendingシvideo #trendingシclips #trendingシcontent #trendingシpost #trendingシchallenge2026 #trendingシfyp #trendシviral #trendシtrend #trendシchallenge #trendシpost #trendシvideo #trendシclips #trendシcontent #trendシfeature #trendシviral2026 #trendシforyou #trendシforyoupage #trendシfyp #trendingシfeature #trendingシfypchallenge #trendingシviralchallenge #trendingシtiktok #trendingシviralclips #trendingシviralpost #trendingシviralvideo #trendingシtrend #trendingシchallenge #trendingシforyouchallenge #trendingシtiktokchallenge #trendingシfeatureme #trendingシviralcontent #trendingシviralvideo2026 #trendingシviralclips2026 #trendingシviralpost2026 #trendingシviraltrend #trendingシviralchallenge2026 #trendingシtrendalert #trendingシpopular #trendingシhot #trendingシnew #trendingシtop #trendingシviralシ #trendingシviralシ2026 #trendingシviralシchallenge #trendingシviralシvideo #trendingシviralシclips #trendingシviralシcontent #trendingシviralシpost #trendingシviralシforyou #trendingシviralシfeature #trendingシviralシchallenge2026 #trendingシviralシpost2026 #trendingシviralシvideo2026 #trendingシviralシclips2026 #trendingシviralシcontent2026 #trendingシchallengeシ #trendingシfypシ #trendingシviralシtrend #trendingシforyoupageシ #trendingシchallengeシ2026 #trendingシviralシchallenge2026',
+        'FUNNY': '#funny #funnyvideos #comedy #memes #humor #laugh #tiktokfunny #funnychallenge #funnyclips #funnyvideo #funnytiktok #funnyfyp #funnyシ #funnyシvideo #funnyシclips #funnyシcontent #funnyシpost #funnyシviral #funnyシforyou #funnyシforyoupage #funnyシchallenge2026 #funnyシviral2026 #funnyシvideo2026 #funnyシclips2026 #funnyシcontent2026 #funnyシpost2026 #funnyシfyp #funnyシtrend #funnyシtrend2026 #funnyシfeature #funnyシfeatureme #funnyシviralchallenge #funnyシtiktok #funnyシforyouchallenge #funnyシforyoupagechallenge #funnychallenge2026 #funnyviral #funnyclips2026 #funnycontent #funnytiktok2026 #funnyvideochallenge #funnyclipchallenge #funnychallengeシ #funnychallengeシ2026 #funnychallengeシviral #funnychallengeシforyou #funnychallengeシfyp #funnychallengeシfeature #funnychallengeシviral2026 #funnychallengeシtiktok #funnychallengeシvideo #funnychallengeシclips #funnychallengeシcontent #funnychallengeシpost #funnychallengeシtrend #funnychallengeシviralシ #funnychallengeシviralシ2026 #funnychallengeシviralシchallenge #funnychallengeシviralシvideo #funnychallengeシviralシclips #funnychallengeシviralシcontent #funnychallengeシviralシpost #funnychallengeシviralシforyou #funnychallengeシviralシfeature #funnychallengeシviralシchallenge2026 #funnychallengeシviralシpost2026 #funnychallengeシviralシvideo2026 #funnychallengeシviralシclips2026 #funnychallengeシviralシcontent2026 #funnychallengeシviralシtrend #funnychallengeシviralシchallenge #funnychallengeシfypchallenge #funnychallengeシforyouシ #funnychallengeシforyoupageシ #funnychallengeシviralchallenge2026 #funnychallengeシtiktokchallenge #funnychallengeシfeatureme #funnychallengeシviralcontent #funnychallengeシviralvideo #funnychallengeシviralclips #funnychallengeシviralpost #funnychallengeシtrendalert #funnychallengeシpopular #funnychallengeシhot #funnychallengeシnew #funnychallengeシtop #funnychallengeシviralシfyp #funnychallengeシviralシtrend',
+        'ATTITUDE': '#attitude #swag #style #boysattitude #status #king #killer #confidence #fashion #attitudeboys #attitudegirls #cool #attitudeシ #attitudevideo #attitudeclips #attitudecontent #attitudepost #attitudeviral #attitudeforyou #attitudeforyoupage #attitudefyp #attitudechallenge #attitudeシviral #attitudeシchallenge #attitudeシpost #attitudeシvideo #attitudeシclips #attitudeシcontent #attitudeシfyp #attitudeシtrend #attitudeシfeature #attitudeシviral2026 #attitudeシchallenge2026 #attitudeシvideo2026 #attitudeシclips2026 #attitudeシcontent2026 #attitudeシpost2026 #attitudeシforyouchallenge #attitudeシforyoupagechallenge #attitudeシviralchallenge #attitudeシtiktok #attitudeシviralvideo #attitudeシviralclips #attitudeシviralcontent #attitudeシviralpost #attitudeシviralシ #attitudeシviralシ2026 #attitudeシviralシchallenge #attitudeシviral시video #attitudeシviral시clips #attitudeシviral시content #attitudeシviral시post #attitudeシviral시foryou #attitudeシviral시feature #attitudeシviral시challenge2026 #attitudeシviral시post2026 #attitudeシviral시video2026 #attitudeシviral시clips2026 #attitudeシviral시content2026 #attitudeシfypchallenge #attitude시trend시 #attitudeシfeatureme #attitudeシchallenge시 #attitudeシforyou시 #attitudeシforyoupage시 #attitudeシviralchallenge2026 #attitudeシtiktokchallenge #attitudeシtrend2026 #attitudeシpopular #attitude시hot #attitudeシnew #attitude시top #attitudeシcool #attitudeシconfidence #attitudeシstyle2026 #attitudeシswag2026 #attitudeシking #attitudeシstatus #attitudeシkiller #attitudeシforyoupage시challenge #attitudeシfyp시',
+        'GAMING': '#gaming #gamer #pubg #freefire #fortnite #gta #mobilegaming #pcgaming #xbox #ps5 #videogames #gamingclips #gamingvideos #gamingcommunity #gamersofinstagram #tiktokgaming #gamingシ #gamingvideo #gamingclips2026 #gamingcontent #gamingpost #gamingforyou #gamingforyoupage #gamingfyp #gamingchallenge #gamingシviral #gamingシchallenge #gamingシvideo #gamingシclips #gamingシcontent #gamingシpost #gamingシfyp #gamingシtrend #gamingシfeature #gamingシviral2026 #gamingシchallenge2026 #gamingシvideo2026 #gamingシclips2026 #gamingシcontent2026 #gamingシpost2026 #gamingシforyouchallenge #gamingシforyoupagechallenge #gamingシviralchallenge #gamingシtiktok #gamingシviralvideo #gamingシviralclips #gamingシviralcontent #gamingシviralpost #gamingシviralシ #gamingシviralシ2026 #gamingシviralシchallenge #gamingシviral시video #gamingシviral시clips #gamingシviral시content #gamingシviral시post #gamingシviral시foryou #gamingシviral시feature #gamingシviral시challenge2026 #gamingシviral시post2026 #gamingシviral시video2026 #gamingシviral시clips2026 #gamingシviral시content2026 #gamingシfypchallenge #gaming시trend시 #gamingシfeatureme #gamingシchallenge시 #gamingシforyou시 #gamingシforyoupage시 #gamingシviralchallenge2026 #gamingシtiktokchallenge #gamingシtrend2026 #gamingシpopular #gaming시hot #gamingシnew #gaming시top #gamingシcool #gamingシfun #gamingシpro #gamingシonline #gamingシstrategy #gamingシteam #gamingシplay #gamingシmatch #gamingシstream #gamingシtwitch #gamingシesports #gamingシranked #gamingシlevelup #gamingシskill #gamingシaction #gamingシadventure #gamingシfps #gamingシrpg #gamingシmmo #gamingシonline #gamingシmultiplayer #gamingシcompetitive #gamingシfunny #gamingシhighlights #gamingシbest #gamingシmoments #gamingシupdate #gamingシclips',
+        'SPORT': '#sport #football #soccer #cricket #basketball #tennis #athlete #fitness #training #exercise #match #game #sportsnews #sportsupdate #tiktoksports #sportシ #sportvideo #sportclips #sportcontent #sportpost #sportforyou #sportforyoupage #sportfyp #sportchallenge #sportシviral #sportシchallenge #sportシvideo #sportシclips #sportシcontent #sportシpost #sportシfyp #sportシtrend #sportシfeature #sportシviral2026 #sportシchallenge2026 #sportシvideo2026 #sportシclips2026 #sportシcontent2026 #sportシpost2026 #sportシforyouchallenge #sportシforyoupagechallenge #sportシviralchallenge #sportシtiktok #sportシviralvideo #sportシviralclips #sportシviralcontent #sportシviralpost #sportシviralシ #sportシviralシ2026 #sportシviralシchallenge #sportシviral시video #sportシviral시clips #sportシviral시content #sportシviral시post #sportシviral시foryou #sportシviral시feature #sportシviral시challenge2026 #sportシviral시post2026 #sportシviral시video2026 #sportシviral시clips2026 #sportシviral시content2026 #sportシfypchallenge #sport시trend시 #sportシfeatureme #sportシchallenge시 #sportシforyou시 #sportシforyoupage시 #sportシviralchallenge2026 #sportシtiktokchallenge #sportシtrend2026 #sportシpopular #gaming시hot #sportシnew #sport시top #sportシcool #sportシteam #sportシplay #sport시score #sport시goal #sport시win #sport시loss #sport시competition #sport시highlight #sport시training #sport시gameplay #sport시exercise #sport시performance #sport시athlete #sport시skill #sport시strategy #sport시multiplayer #sport시fun #sport시best #sport시clips',
+        'MOTIVATION': '#motivation #inspiration #success #mindset #quotes #hardwork #goals #dreambig #positivity #selfgrowth #motivationシ #motivationvideo #motivationclips #motivationcontent #motivationpost #motivationforyou #motivationforyoupage #motivationfyp #motivationchallenge #motivationシviral #motivationシchallenge #motivationシvideo #motivationシclips #motivationシcontent #motivationシpost #motivationシfyp #motivationシtrend #motivationシfeature #motivationシviral2026 #motivationシchallenge2026 #motivationシvideo2026 #motivationシclips2026 #motivationシcontent2026 #motivationシpost2026 #motivationシforyouchallenge #motivationシforyoupagechallenge #motivationシviralchallenge #motivationシtiktok #motivationシviralvideo #motivationシviralclips #motivationシviralcontent #motivationシviralpost #motivationシviralシ #motivationシviralシ2026 #motivationシviralシchallenge #motivationシviral시video #motivationシviral시clips #motivationシviral시content #motivationシviral시post #motivationシviral시foryou #motivationシviral시feature #motivationシviral시challenge2026 #motivationシviral시post2026 #motivationシviral시video2026 #motivationシviral시clips2026 #motivationシviral시content2026 #motivationシfypchallenge #motivation시trend시 #motivationシfeatureme #motivationシchallenge시 #motivationシforyou시 #motivationシforyoupage시 #motivationシviralchallenge2026 #motivationシtiktokchallenge #motivationシtrend2026 #motivationシpopular #gaming시hot #motivationシnew #motivation시top #motivationシsuccess #motivationシdreambig #motivation시mindset #motivation시positivity #motivation시selfgrowth #motivation시goals #motivation시achievement #motivation시workhard #motivation시motivation #motivation시inspire #motivation시focus #motivation시discipline #motivation시challenge #motivation시plan #motivation시growth #motivation시future #motivation시hustle #motivation시grind',
+        'FOODIE': '#foodie #foodlover #delicious #yummy #foodporn #foodstagram #foodvideos #tiktokfood #foodシ #foodvideo #foodclips #foodcontent #foodpost #foodforyou #foodforyoupage #foodfyp #foodchallenge #foodシviral #foodシchallenge #foodシvideo #foodシclips #foodシcontent #foodシpost #foodシfyp #foodシtrend #foodシfeature #foodシviral2026 #foodシchallenge2026 #foodシvideo2026 #foodシclips2026 #foodシcontent2026 #foodシpost2026 #foodシforyouchallenge #foodシforyoupagechallenge #foodシviralchallenge #foodシtiktok #foodシviralvideo #foodシviralclips #foodシviralcontent #foodシviralpost #foodシviralシ #foodシviralシ2026 #foodシviralシchallenge #foodシviral시video #foodシviral시clips #foodシviral시content #foodシviral시post #foodシviral시foryou #foodシviral시feature #foodシviral시challenge2026 #foodシviral시post2026 #foodシviral시video2026 #foodシviral시clips2026 #foodシviral시content2026 #foodシfypchallenge #food시trend시 #foodシfeatureme #foodシchallenge시 #foodシforyou시 #foodシforyoupage시 #foodシviralchallenge2026 #foodシtiktokchallenge #foodシtrend2026 #foodシpopular #gaming시hot #foodシnew #food시top #foodシbreakfast #food시lunch #food시dinner #food시dessert #food시snack #food시recipe #food시cooking #food시chef #food시homemade #food시eat #food시tasty #food시love #food시meal #food fresh #food시vegan #food시healthy #food시organic #food시fastfood #food시sweet #food시savory #food시spicy #food시cheese #food시grill #food시bake #food시drink #food시juice #food시tea #food시coffee #food시restaurant #food시streetfood #food시delight #food시experience',
+        'TRAVEL': '#travel #wanderlust #adventure #tourist #travelgram #trip #vacation #holiday #tiktoktravel #travelシ #travelvideo #travelclips #travelcontent #travelpost #travelforyou #travelforyoupage #travelfyp #travelchallenge #travelシviral #travelシchallenge #travelシvideo #travelシclips #travelシcontent #travelシpost #travelシfyp #travelシtrend #travelシfeature #travelシviral2026 #travelシchallenge2026 #travelシvideo2026 #travelシclips2026 #travelシcontent2026 #travelシpost2026 #travelシforyouchallenge #travelシforyoupagechallenge #travelシviralchallenge #travelシtiktok #travelシviralvideo #travelシviralclips #travelシviralcontent #travelシviralpost #travelシviralシ #travelシviralシ2026 #travelシviralシchallenge #travelシviral시video #travelシviral시clips #travelシviral시content #travelシviral시post #travelシviral시foryou #travelシviral시feature #travelシviral시challenge2026 #travelシviral시post2026 #travelシviral시video2026 #travelシviral시clips2026 #travelシviral시content2026 #travelシfypchallenge #travel시trend시 #travelシfeatureme #travelシchallenge시 #travelシforyou시 #travelシforyoupage시 #travelシviralchallenge2026 #travelシtiktokchallenge #travelシtrend2026 #travelシpopular #gaming시hot #travelシnew #travel시top #travelシnature #travel시explore #travel시mountains #travel시beach #travel시city #travel시village #travel시culture #travel시adventuretime #travel시backpack #travel시journey #travel시destination #travel시trip #travel시sightseeing #travel시fun #travel시photography #travel시experience #travel시wander #travel시exploring #travel시vacationmode #travel시holidayvibes #travel시roadtrip #travel시journeytime #travel시naturelovers #travel시tourism #travel시exploremore #travel시memories #travel시life',
+        'PHOTO': '#photography #photooftheday #portrait #dslr #naturephotography #photographer #tiktokphoto #photoシ #photovideo #photoclips #photocontent #photopost #photoforyou #photoforyoupage #photofyp #photochallenge #photoシviral #photoシchallenge #photoシvideo #photoシclips #photoシcontent #photoシpost #photoシfyp #photoシtrend #photoシfeature #photoシviral2026 #photoシchallenge2026 #photoシvideo2026 #photoシclips2026 #photoシcontent2026 #photoシpost2026 #photoシforyouchallenge #photoシforyoupagechallenge #photoシviralchallenge #photoシtiktok #photoシviralvideo #photoシviralclips #photoシviralcontent #photoシviralpost #photoシviralシ #photoシviralシ2026 #photoシviralシchallenge #photoシviral시video #photoシviral시clips #photoシviral시content #photoシviral시post #photoシviral시foryou #photoシviral시feature #photoシviral시challenge2026 #photoシviral시post2026 #photoシviral시video2026 #photoシviral시clips2026 #photoシviral시content2026 #photoシfypchallenge #photo시trend시 #photoシfeatureme #photoシchallenge시 #photoシforyou시 #photoシforyoupage시 #photoシviralchallenge2026 #photoシtiktokchallenge #photoシtrend2026 #photoシpopular #gaming시hot #photoシnew #photo시top #photo시capture #photo시shoot #photo시snapshot #photo시camera #photo시dslrphotography #photo시nature #photo시landscape #photo시portraitmode #photo시photoart #photo시visual #photo시composition #photo시light #photo시color #photo시focus #photo시style #photo시instaphoto #photo시picoftheday #photo시click #photo시edit #photo시creative #photo시moment #photo시gallery #photo시photograph #photo시lens #photo시exposure #photo시shutter',
+        'FASHION': '#fashion #style #ootd #outfit #look #beauty #model #trendy #fashionblogger #fashionシ #fashionvideo #fashionclips #fashioncontent #fashionpost #fashionforyou #fashionforyoupage #fashionfyp #fashionchallenge #fashionシviral #fashionシchallenge #fashionシvideo #fashionシclips #fashionシcontent #fashionシpost #fashionシfyp #fashionシtrend #fashionシfeature #fashionシviral2026 #fashionシchallenge2026 #fashionシvideo2026 #fashionシclips2026 #fashionシcontent2026 #fashionシpost2026 #fashionシforyouchallenge #fashionシforyoupagechallenge #fashionシviralchallenge #fashionシtiktok #fashionシviralvideo #fashionシviralclips #fashionシviralcontent #fashionシviralpost #fashionシviralシ #fashionシviralシ2026 #fashionシviralシchallenge #fashionシviral시video #fashionシviral시clips #fashion시viral시content #fashion시viral시post #fashion시viral시foryou #fashion시viral시feature #fashion시viral시challenge2026 #fashion시viral시post2026 #fashion시viral시video2026 #fashion시viral시clips2026 #fashion시viral시content2026 #fashion시fypchallenge #fashion시trend시 #fashionシfeatureme #fashionシchallenge시 #fashionシforyou시 #fashionシforyoupage시 #fashionシviralchallenge2026 #fashionシtiktokchallenge #fashionシtrend2026 #fashionシpopular #gaming시hot #fashionシnew #fashion시top #fashion시streetstyle #fashion시runway #fashion시designer #fashion시luxury #fashion시vogue #fashion시trendsetter #fashion시outfitideas #fashion시styleinspo #fashion시wardrobe #fashion시accessories #fashion시shoes #fashion시bags #fashion시jewelry #fashion시lookbook #fashion시glam #fashion시chic #fashion시elegant #fashion시modern #fashion시classic #fashion시fashionista #fashion시tiktokfashion #fashion시fashionvideo #fashion시viraltrend #fashion시styling #fashion시fashionclip #fashion시ootdinspiration',
+        'MUSIC': '#music #song #remix #reverb #slowed #lyrics #singer #hitsong #musicシ #musicvideo #musicclips #musiccontent #musicpost #musicforyou #musicforyoupage #musicfyp #musicchallenge #musicシviral #musicシchallenge #musicシvideo #musicシclips #musicシcontent #musicシpost #musicシfyp #musicシtrend #musicシfeature #musicシviral2026 #musicシchallenge2026 #musicシvideo2026 #musicシclips2026 #musicシcontent2026 #musicシpost2026 #musicシforyouchallenge #musicシforyoupagechallenge #musicシviralchallenge #musicシtiktok #musicシviralvideo #musicシviralclips #musicシviralcontent #musicシviralpost #musicシviralシ #musicシviralシ2026 #musicシviralシchallenge #musicシviral시video #musicシviral시clips #musicシviral시content #musicシviral시post #musicシviral시foryou #musicシviral시feature #musicシviral시challenge2026 #musicシviral시post2026 #musicシviral시video2026 #musicシviral시clips2026 #musicシviral시content2026 #musicシfypchallenge #music시trend시 #musicシfeatureme #musicシchallenge시 #musicシforyou시 #musicシforyoupage시 #musicシviralchallenge2026 #musicシtiktokchallenge #musicシtrend2026 #musicシpopular #fashion시hot #musicシnew #music시top #musicシbeat #music시rap #music시pop #music시rock #music시classical #music시jazz #music시hiphop #music시dance #music시edm #music시songlyrics #music시track #music시album #music시playlist #music시cover #music시vocal #music시instrumental #music시sound #music시melody #music시musicvideo #music시clip #music시performance #music시live #music시studio',
+        'FITNESS': '#fitness #gym #workout #bodybuilding #health #lifestyle #strong #fit #fitnessシ #fitnessvideo #fitnessclips #fitnesscontent #fitnesspost #fitnessforyou #fitnessforyoupage #fitnessfyp #fitnesschallenge #fitnessシviral #fitnessシchallenge #fitnessシvideo #fitnessシclips #fitnessシcontent #fitnessシpost #fitnessシfyp #fitnessシtrend #fitnessシfeature #fitnessシviral2026 #fitnessシchallenge2026 #fitnessシvideo2026 #fitnessシclips2026 #fitnessシcontent2026 #fitnessシpost2026 #fitnessシforyouchallenge #fitnessシforyoupagechallenge #fitnessシviralchallenge #fitnessシtiktok #fitnessシviralvideo #fitnessシviralclips #fitnessシviralcontent #fitnessシviralpost #fitnessシviralシ #fitnessシviralシ2026 #fitnessシviralシchallenge #fitnessシviral시video #fitnessシviral시clips #fitnessシviral시content #fitnessシviral시post #fitnessシviral시foryou #fitnessシviral시feature #fitnessシviral시challenge2026 #fitnessシviral시post2026 #fitnessシviral시video2026 #fitnessシviral시clips2026 #fitnessシviral시content2026 #fitnessシfypchallenge #fitness시trend시 #fitnessシfeatureme #fitnessシchallenge시 #fitnessシforyou시 #fitnessシforyoupage시 #fitnessシviralchallenge2026 #fitnessシtiktokchallenge #fitnessシtrend2026 #fitnessシpopular #gaming시hot #fitnessシnew #fitness시top #fitness시cardio #fitness시strength #fitness시training #fitness시motivation #fitness시fitlife #fitness시workoutmotivation #fitness시exercises #fitness시gymtime #fitness시weightloss #fitness시fitfam #fitness시healthylife #fitness시nutrition #fitness시goals #fitness시power #fitness시muscle #fitness시abs #fitness시fitjourney #fitness시bodygoals #fitness시athlete',
+        'TECH': '#tech #technology #gadgets #android #ios #coding #developer #ai #techシ #techvideo #techclips #techcontent #techpost #techforyou #techforyoupage #techfyp #techchallenge #techシviral #techシchallenge #techシvideo #techシclips #techシcontent #techシpost #techシfyp #techシtrend #techシfeature #techシviral2026 #techシchallenge2026 #techシvideo2026 #techシclips2026 #techシcontent2026 #techシpost2026 #techシforyouchallenge #techシforyoupagechallenge #techシviralchallenge #techシtiktok #techシviralvideo #techシviralclips #techシviralcontent #techシviralpost #techシviralシ #techシviralシ2026 #techシviralシchallenge #techシviral시video #techシviral시clips #techシviral시content #techシviral시post #techシviral시foryou #techシviral시feature #techシviral시challenge2026 #techシviral시post2026 #techシviral시video2026 #techシviral시clips2026 #techシviral시content2026 #techシfypchallenge #tech시trend시 #techシfeatureme #techシchallenge시 #techシforyou시 #techシforyoupage시 #techシviralchallenge2026 #techシtiktokchallenge #techシtrend2026 #techシpopular #gaming시hot #techシnew #tech시top #tech시innovation #tech시smart #tech시device #tech시future #tech시programming #tech시software #tech시hardware #tech시ai #tech시robotics #tech시coding #tech시developer #tech시technews #tech시tips #tech시gadget #tech시techreview #tech시technologynews #tech시techtips #tech시digital'
+    };
+
+    const categoryIndexes = {};
+    Object.keys(tagData).forEach(cat => categoryIndexes[cat] = 0);
+
+    document.querySelectorAll(".category-btn").forEach(btn => {
+        btn.addEventListener("click", function() {
+            const category = this.getAttribute("data-cat");
+            const display = document.getElementById("displayTags");
+            const allTags = tagData[category].trim().split(/\s+/);
+            let currentIndex = categoryIndexes[category];
+            const nextFive = allTags.slice(currentIndex, currentIndex + 5);
+            
+            display.style.opacity = "0";
+            setTimeout(() => {
+                display.innerText = nextFive.join(" ");
+                display.style.opacity = "1";
+                currentIndex += 5;
+                if (currentIndex >= allTags.length) {
+                    categoryIndexes[category] = 0;
+                } else {
+                    categoryIndexes[category] = currentIndex;
+                }
+            }, 150);
+        });
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", function() {
+        const text = document.getElementById("displayTags").innerText;
+        const btn = this;
+        if(text.includes("Select")) return; 
+
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        document.body.appendChild(textArea);
+        textArea.select();
+        textArea.setSelectionRange(0, 99999); 
+
+        try {
+            document.execCommand('copy');
+            btn.innerText = "DONE";
+            btn.style.color = "white";
+            btn.style.background = "#00f2fe";
+            const toast = document.getElementById("toast");
+            toast.style.display = "block";
+            setTimeout(() => {
+                btn.innerText = "COPY";
+                btn.style.color = "#00f2fe";
+                btn.style.background = "transparent";
+                toast.style.display = "none";
+            }, 1500);
+        } catch (err) {
+            console.error('Fallback: Oops, unable to copy', err);
+        }
+        document.body.removeChild(textArea);
+    });
+
+    document.getElementById('searchInput').addEventListener('keyup', function() {
+        let input = this.value.toUpperCase();
+        let btns = document.querySelectorAll('.category-btn');
+        btns.forEach(btn => {
+            let txtValue = btn.textContent || btn.innerText;
+            btn.style.display = txtValue.toUpperCase().indexOf(input) > -1 ? "flex" : "none";
+        });
+    });
+
+    let deferredPrompt;
+    const installContainer = document.getElementById('installContainer');
+    const installBtn = document.getElementById('installBtn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        installContainer.style.display = 'block';
+    });
+
+    installBtn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === 'accepted') {
+                console.log('User accepted the install prompt');
+            }
+            deferredPrompt = null;
+            installContainer.style.display = 'none';
+        }
+    });
+
+    window.addEventListener('appinstalled', () => {
+        installContainer.style.display = 'none';
+        deferredPrompt = null;
+    });
+
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('sw.js')
+                .then(reg => console.log('Service Worker Registered'))
+                .catch(err => console.log('Service Worker Error', err));
+        });
+    }
+</script>
+
+</body>
+</html>
